@@ -145,7 +145,7 @@
     </section>
     <section class="section soft" id="planes">
       <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow">Empieza por lo que necesitas</span><h2>Una automatización.<br>O todo un sistema.</h2></div><p>Elige un plan para calcular el precio de tu configuración en pesos colombianos (COP).</p></div>
+        <div class="section-heading reveal"><div><span class="eyebrow">Empieza por lo que necesitas</span><h2>Una automatización.<br>O todo un sistema.</h2></div><p>Los precios de los planes corresponden a la implementación. Cotiza los cargos adicionales y los costos mensuales en pesos colombianos (COP).</p></div>
         <div class="grid-3 plans">
           <article class="card plan reveal"><span class="plan-name">Starter</span><div class="price"><span class="price-value" data-price="starter">Solicita una propuesta</span></div><p class="small">Implementación inicial</p><p>Para pequeños negocios que quieren resolver una tarea concreta.</p><ul class="checklist"><li>1 automatización.</li><li>Integración de 2–3 herramientas.</li><li>Configuración inicial.</li><li>Documentación.</li><li>Soporte inicial.</li></ul><button type="button" class="btn btn-secondary" data-plan="Starter" aria-haspopup="dialog">Quiero automatizar mi negocio</button></article>
           <article class="card plan featured reveal"><span class="plan-name">Growth</span><span class="plan-tag">MÁS POPULAR · PLAN DESTACADO</span><div class="price"><span class="price-value" data-price="growth">Solicita una propuesta</span></div><p class="small">Implementación inicial</p><p>Para empresas que quieren conectar su atención y sus ventas.</p><ul class="checklist"><li>Varias automatizaciones.</li><li>Configuración o integración de CRM.</li><li>Seguimiento automático.</li><li>IA personalizada.</li><li>Panel básico de seguimiento.</li><li>Integraciones y soporte.</li></ul><button type="button" class="btn btn-primary" data-plan="Growth" aria-haspopup="dialog">Quiero impulsar mi negocio</button></article>
@@ -243,10 +243,9 @@
     <p id="review-scope"></p><ul id="review-includes"></ul>
     <p>Confirma por escrito con EffiTech AI los entregables y plazos antes de pagar. El anticipo corresponde a esta configuración. Añadir integraciones, reglas, herramientas o meses requiere una nueva cotización.</p>
     <button type="button" class="btn btn-secondary" id="quote-edit">Editar cotización</button>
-    <h4>Implementación y cargos iniciales</h4>
+    <h4>Detalle de la implementación</h4>
     <dl class="quote-breakdown">
     <dt>Base del plan</dt><dd id="quote-base"></dd><dt>Ajuste por conexiones</dt><dd id="quote-connection-cost"></dd><dt>Ajuste por reglas</dt><dd id="quote-rule-cost"></dd>
-    <dt>Implementación del plan</dt><dd id="quote-setup"></dd><dt>Cargos únicos adicionales</dt><dd id="quote-once"></dd>
   </dl><h4>Costos y descuentos por mes</h4><dl class="quote-breakdown">
     <dt>Licencias mensuales</dt><dd id="quote-licenses"></dd><dt>Consumo mensual</dt><dd id="quote-usage"></dd><dt>Mantenimiento mensual</dt><dd id="quote-maintenance"></dd>
     <dt>Descuento avanzado por mes</dt><dd id="quote-advanced-saving"></dd>
@@ -254,12 +253,20 @@
     <dt>Total mensual</dt><dd id="quote-monthly"></dd>
   </dl>
   <details><summary>Cómo se estima</summary><p>Las conexiones y reglas ajustan la base del plan. Suma los cargos iniciales una vez y multiplica los costos mensuales por el período elegido.</p></details>
-  <div class="quote-total"><strong>Total del proyecto</strong><output id="quote-grand" aria-live="polite"></output><strong id="quote-savings" hidden></strong><small id="quote-note"></small></div>
-  <div class="quote-balance"><strong>Saldo del período después del anticipo</strong><output id="quote-balance"></output></div>
-  <p id="settlement-note"></p>
   </section>
+  <div class="quote-total">
+    <dl class="quote-breakdown">
+      <dt>Implementación del plan</dt><dd id="quote-setup"></dd>
+      <dt>Cargos únicos adicionales</dt><dd id="quote-once"></dd>
+      <dt>Costos recurrentes del período</dt><dd id="quote-recurring"></dd>
+    </dl>
+    <strong><label id="quote-period-total" for="quote-grand">Total estimado del período</label></strong>
+    <output id="quote-grand" aria-live="polite"></output>
+    <strong id="quote-savings" hidden></strong><small id="quote-note" hidden></small>
+  </div>
+  <div class="quote-balance" id="quote-review-balance" hidden><strong>Saldo del período después del anticipo</strong><output id="quote-balance"></output><p id="settlement-note"></p></div>
   <div class="quote-payment">
-    <strong>A pagar hoy</strong><p id="quote-due"></p>
+    <strong>Anticipo con Bold</strong><p id="quote-due"></p>
     <small>50 % de la implementación</small>
     <button type="button" id="quote-next" class="btn btn-primary" disabled>Revisar cotización</button>
     <button type="button" id="quote-pay" hidden class="btn btn-primary" disabled>Pagar anticipo con Bold</button>

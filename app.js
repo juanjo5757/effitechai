@@ -293,6 +293,7 @@
   function showQuoteReview(reviewing) {
     $('#quote-editor').hidden = reviewing;
     $('#quote-review').hidden = !reviewing;
+    $('#quote-review-balance').hidden = !reviewing;
     $('#quote-next').hidden = reviewing;
     $('#quote-pay').hidden = !reviewing;
     quote.scrollTop = 0;
@@ -467,12 +468,19 @@
     $('#quote-rule-cost').textContent = money(rules);
     $('#quote-setup').textContent = money(setup);
     $('#quote-maintenance').textContent = money(maintenance);
-    for (const [id, value] of Object.entries({once, licenses, usage, monthly, grand: total})) {
+    const recurring = months * monthly;
+    for (const [id, value] of Object.entries({once, licenses, usage, monthly, recurring, grand: total})) {
       $('#quote-' + id).textContent = valid ? money(value / 100) : '—';
     }
-    $('#quote-note').textContent = valid
-      ? tr('Incluye la implementación, los cargos únicos y {months} mes(es) de costos recurrentes.').replace('{months}', months)
-      : tr('Completa los campos de cada herramienta y revisa los importes y el período.');
+    const totalLabel = $('#quote-period-total');
+    totalLabel.textContent = !$('#quote-months').validity.valid ? tr('Total estimado del período')
+      : months === 1 ? tr('Total estimado para 1 mes')
+      : tr('Total estimado para {months} meses').replace('{months}', months);
+    const note = $('#quote-note');
+    note.hidden = valid;
+    note.textContent = valid ? '' : tr(choice
+      ? 'Completa los campos de cada herramienta y revisa los importes y el período.'
+      : 'Indica si usarás herramientas adicionales para calcular el total.');
   }
   $('#quote-add').addEventListener('click', () => {
     addQuoteTool();
