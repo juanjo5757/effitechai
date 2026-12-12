@@ -10,7 +10,7 @@ Para probar rutas como la página 404 o los enlaces desde un móvil en tu red, s
 
 - `index.html`, `styles.css` y `theme-overrides.css` contienen las secciones y su diseño.
 - `app.js` controla formularios, idioma, precios y demostraciones. `idiomas.js` contiene la versión inglesa de los textos. Las páginas de políticas y de error comparten el selector de idioma de `documento.js`.
-- `config.js` contiene los importes orientativos, canales de contacto y agenda pública del diagnóstico. Los campos opcionales de correo automático, redes y medición se activan al configurar los servicios.
+- `config.js` contiene los importes orientativos, canales de contacto y agenda pública del diagnóstico. Los campos opcionales de redes y medición se activan al configurar los servicios.
 - `privacidad.html`, `terminos.html`, `reembolsos.html` y `cookies.html` incluyen la información en español e inglés.
 - `functions/bold-webhook.js` recibe avisos de Bold. Consulta [la guía de Bold](WEBHOOK_BOLD_CLOUDFLARE.md) antes de probar un entorno.
 

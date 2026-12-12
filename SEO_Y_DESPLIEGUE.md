@@ -17,7 +17,7 @@ Ya preparados en esta carpeta:
 - Sustituir la URL provisional por un dominio propio.
 - Regenerar `sitemap.xml` con el dominio definitivo.
 - Añadir IDs reales de analítica en `config.js`.
-- Añadir un endpoint HTTPS en `formEndpoint`.
+- Para automatizar el formulario, seguir la guía de integración de servidor en FASE_2_GUIA.md.
 - Conectar HubSpot cuando exista la cuenta autorizada.
 - Publicar headers desde el proveedor de hosting.
 

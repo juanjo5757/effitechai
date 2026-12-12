@@ -14,16 +14,9 @@
 
 ### Envío automático del formulario
 
-Para dejar de usar el envío manual se necesita un endpoint HTTPS que reciba JSON y responda exactamente con `{"ok":true}`. Después se pega su URL en `formEndpoint` de `config.js`.
+El formulario prepara la solicitud en el navegador. El visitante elige correo o WhatsApp y confirma el envío en ese servicio.
 
-Ese endpoint debe:
-
-1. Validar los campos en servidor.
-2. Protegerse contra spam.
-3. Enviar un correo a `meloia0412@gmail.com`.
-4. Enviar o registrar el contacto en el canal autorizado.
-5. Guardar consentimiento y fecha.
-6. No almacenar datos sensibles innecesarios.
+Si se activa una integración con CRM, implementar primero una Pages Function del mismo origen. Guardar la URL del proveedor como secreto de Cloudflare. Validar campos y consentimiento, verificar Turnstile en el servidor y limitar solicitudes antes de invocar al proveedor. Probar los límites y el rechazo de solicitudes inválidas en el entorno de pruebas.
 
 ### CRM
 

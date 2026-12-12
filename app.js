@@ -278,15 +278,6 @@
   /* Auditoría: validación inline, envío manual honesto o backend configurable. */
   const form = $('#audit-form');
   const status = $('#form-status');
-  const submit = $('#submit-button');
-  const endpoint = safeHttps(C.formEndpoint);
-  let requestId = '', submitting = false;
-  if (endpoint) {
-    writeText($('#delivery-note'), 'Enviaremos tu solicitud directamente a EffiTech AI.');
-    // El responsable debe actualizar la política al conectar un backend real.
-    const privacy = $('#privacy-dialog');
-    writeText(privacy.querySelectorAll('p')[1], 'Al enviar el formulario, tus datos se transmiten a EffiTech AI para atender tu solicitud. Puedes solicitar información sobre su tratamiento en nuestro correo de contacto.');
-  }
   const quote = $('#quote-dialog');
   let quotePlan;
   let selectedPlanCard;
@@ -307,6 +298,7 @@
     showQuoteReview(false);
     $('#quote-integrations').focus();
   });
+  $('#intro-demo').addEventListener('click', () => $('#tab-atencion').click());
   const demoStart = $('#demo-start'), demoArea = $('#demo-area'), demoZone = $('#demo-zone');
   const demoVisit = $('#demo-visit'), demoReset = $('#demo-reset'), demoSummary = $('#demo-summary');
   function resetDemo() {
@@ -530,10 +522,6 @@
   const inputs = $$('.fields input, .fields textarea');
   inputs.forEach(input => {
     input.addEventListener('blur', () => validateField(input));
-    input.addEventListener('input', () => {
-      requestId = '';
-      if (input.getAttribute('aria-invalid') === 'true') validateField(input);
-    });
   });
   function prepareRequest(values) {
     const lines = [
@@ -562,9 +550,8 @@
     track('audit_channel_open', { channel: id });
     writeText($('#copy-status'), 'Completa el envío en el servicio que abriste. Esta página no puede confirmar su recepción.');
   }));
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    if (submitting) return;
     const valid = inputs.map(validateField).every(Boolean);
     if (!valid || !form.reportValidity()) return;
     const values = new FormData(form);
@@ -575,44 +562,8 @@
       process: values.get('process').trim(), consent: true,
       plan: null, source: 'effitech_ai_website'
     };
-    if (!endpoint) { prepareRequest(payload); return; }
-    if (!requestId) requestId = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
-    payload.requestId = requestId;
-    payload.submittedAt = new Date().toISOString();
-    submitting = true; submit.disabled = true; writeText(submit, 'Enviando solicitud…');
-    writeText(status, 'Estamos enviando tu solicitud.');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal, credentials: 'omit' });
-      if (!response.ok) throw new Error('server');
-      const result = await response.json();
-      if (result.ok !== true) throw new Error('unconfirmed');
-      writeText(status, 'Solicitud recibida. Te contactaremos para conocer mejor tu negocio.');
-      track('generate_lead', { form: 'audit', plan: 'unspecified' });
-      form.reset(); requestId = '';
-    } catch {
-      writeText(status, 'No pudimos confirmar la recepción. Conservamos tus datos para que puedas reintentar.');
-    } finally {
-      clearTimeout(timeout); submitting = false; submit.disabled = false;
-      writeText(submit, 'Solicitar auditoría gratuita');
-    }
+    prepareRequest(payload);
   });
-  /* Microinteracciones adicionales: parallax sutil y métricas al entrar en pantalla. */
-  const visual = $('[data-parallax]');
-  if (visual && !reduced.matches) {
-    let ticking = false;
-    const parallax = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const rect = visual.getBoundingClientRect();
-          const offset = Math.max(-10, Math.min(10, (window.innerHeight / 2 - (rect.top + rect.height / 2)) * .025));
-          visual.style.setProperty('--parallax-y', offset + 'px'); ticking = false;
-        }); ticking = true;
-      }
-    };
-    window.addEventListener('scroll', parallax, { passive: true }); parallax();
-  }
   const counters = $$('.metric strong[data-count]');
   if ('IntersectionObserver' in window && !reduced.matches) {
     const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {

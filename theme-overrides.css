@@ -66,3 +66,62 @@ body{background-image:radial-gradient(circle at 12% 8%,#50449a22 0,transparent 2
   #quote-dialog input,#quote-dialog select,.visit-demo select {font-size:16px}
 }
 @media (max-width:600px) and (max-height:450px) {#quote-dialog .quote-payment {position:static}}
+
+.intro {
+  background: #f4f1e9;
+  color: #211e35;
+  padding-block: clamp(2.25rem, 5vw, 5rem);
+}
+.intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.intro-label, .lead-example figcaption, .source-label {
+  font-size: .77rem;
+  font-weight: 700;
+  letter-spacing: .065em;
+}
+.intro-label { color: #514597; margin: 0 0 1.2rem; }
+.intro h1, .enquiry, .section-heading h2 {
+  font-family: Baskervville, Georgia, serif;
+  font-weight: 400;
+}
+.intro h1 {
+  color: inherit;
+  font-size: clamp(3rem, 5.9vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -.048em;
+  margin: 0;
+  max-width: 14ch;
+}
+.intro-description { color: #464254; line-height: 1.6; max-width: 47ch; margin: 1.3rem 0; }
+.intro .actions { justify-content: flex-start; align-items: center; flex-wrap: wrap; }
+.intro .btn-primary { background: #5141a6; color: white; box-shadow: none; }
+.intro-link { color: #443784; font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
+.lead-example {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.3rem);
+  background: #e4def5;
+  color: #292337;
+  border-top: 4px solid #6554ad;
+}
+.lead-example figcaption { color: #504172; border-bottom: 1px solid #b9afce; padding-bottom: .85rem; }
+.source-label { margin: 1.2rem 0 .4rem; color: #554b66; }
+.enquiry { color: #322941; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.2; margin: 0; }
+.header .nav-links { background-color: #17182c; }
+.handoff { border-left: 2px solid #7662b4; padding-left: 1rem; margin: 1.3rem 0; }
+.handoff h2 { color: inherit; font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1.35; letter-spacing: normal; margin: 0 0 .6rem; }
+.handoff dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .85rem; margin: 0; font-size: .92rem; }
+.handoff dt { color: #595064; }
+.handoff dd { margin: 0; }
+.section-heading h2 { letter-spacing: -.035em; }
+.example-flow-details { margin-top: 1.5rem; }
+.example-flow-details summary { cursor: pointer; color: #d1c8ff; }
+.example-flow-details .flow-stage { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .intro-layout { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .intro .actions { flex-direction: row; gap: 1rem; }
+  .intro .btn { white-space: normal; }
+}
